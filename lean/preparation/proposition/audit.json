@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero size is admitted by the natural number binder. Its matrix space has one element and gives equality.",
+      "clause": "matrix_domain",
+      "conclusion": "The mixed products have the chosen square size, so the same norm applies to both sides.",
+      "definitions": "Both index sets use the finite type of the declared size, and matrix entries are complex numbers.",
+      "dependencies": "The paper states the complex square matrix convention at the beginning of Section One. The target uses Mathlib finite matrices.",
+      "hypotheses": "Positive semidefiniteness and Hermiticity apply to the first and second matrices respectively.",
+      "nonvacuity": "Size two and real diagonal matrices viewed as complex matrices give admissible inputs in a nontrivial matrix space.",
+      "quantifiers": "Every finite size and every pair of complex square matrices of the stated size are universally quantified.",
+      "scope_and_credit": "The dimension convention from the 2018 paper applies to the full assertion of Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular positive semidefinite first matrix is allowed. Hermiticity of the second allows negative eigenvalues.",
+      "clause": "matrix_hypotheses",
+      "conclusion": "The same two matrices occur in each term and on both sides of the comparison.",
+      "definitions": "The displayed star denotes conjugate transpose. Positive semidefiniteness combines Hermiticity and nonnegative quadratic forms on every complex vector.",
+      "dependencies": "Mathlib provides the two predicates on complex matrices. The scoped order supplies the quadratic form comparison.",
+      "hypotheses": "The first matrix is positive semidefinite and the second equals its adjoint, as in the conjecture.",
+      "nonvacuity": "The identity is positive semidefinite and a real diagonal second matrix is Hermitian. The fixed witness also satisfies both conditions.",
+      "quantifiers": "The matrix conditions guard every subsequent choice of the real parameters and the norm for this pair.",
+      "scope_and_credit": "These are the hypotheses of Conjecture One. The spectral interval in Conjecture Two governs a separate matrix logarithm comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal parameters yield equality. The interval also includes the pair from one half to one and every admissible pair with either endpoint.",
+      "clause": "closed_parameter_interval",
+      "conclusion": "The left norm uses the first parameter and the right norm uses the later one, expressing nondecreasing behavior.",
+      "definitions": "The three successive weak inequalities specify the closed endpoints and the order of the real parameters.",
+      "dependencies": "Mathlib real arithmetic determines the endpoints and complements. The order is stated explicitly in the target binders.",
+      "hypotheses": "The first parameter is at least one half, the second is at least the first, and the second is at most one.",
+      "nonvacuity": "The witness parameters one half and three quarters satisfy all three comparisons and give two different mixed sums.",
+      "quantifiers": "Every ordered pair of real parameters in the closed interval from one half to one is quantified.",
+      "scope_and_credit": "Conjecture One asks for the entire closed interval. The original endpoint argument treats the pair from one half to one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent zero the scalar power function is identically one, including at the scalar zero, and its matrix value is the identity.",
+      "clause": "real_matrix_powers",
+      "conclusion": "On each side the direct power is the left factor of the first product and the complementary power is the right factor of the second.",
+      "definitions": "The continuous functional calculus applies the real power function to each nonnegative spectral value and reconstructs a matrix.",
+      "dependencies": "The target uses Mathlib continuous functional calculus and real power. Section Two's endpoint expression confirms the identity convention.",
+      "hypotheses": "Positive semidefiniteness gives a nonnegative spectrum. The ordered interval gives nonnegative exponents and complements.",
+      "nonvacuity": "On a positive diagonal matrix the powers are computed by taking the scalar powers of its entries, as in the fixed witness.",
+      "quantifiers": "The spectral power recipe is applied to the first matrix at each of the two parameters and at each of their complements.",
+      "scope_and_credit": "The four spectral powers encode the powers in Conjecture One, all taken of the same positive semidefinite matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm laws apply at the zero matrix, and either unitary multiplier may independently be the identity.",
+      "clause": "unitarily_invariant_norm",
+      "conclusion": "The same norm evaluates both mixed sums, so the comparison is required for every norm satisfying the stated laws.",
+      "definitions": "The norm is real and nonnegative, vanishes exactly at the zero matrix, obeys the triangle inequality and scales by the complex modulus.",
+      "dependencies": "The target uses complex scalar multiplication, complex modulus and Mathlib's unitary group. All five norm laws are explicit.",
+      "hypotheses": "The additional law requires invariance under independent unitary multiplication on the left and right for every matrix.",
+      "nonvacuity": "The Hilbert–Schmidt norm is admissible, and the trace norm is the unitarily invariant norm used by the fixed witness.",
+      "quantifiers": "The norm is arbitrary on the whole matrix space. Its laws quantify over matrices, complex scalars and pairs of unitaries of the declared size.",
+      "scope_and_credit": "Conjecture One quantifies over all such norms. Theorem One in the paper proves the restriction to the Hilbert–Schmidt norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal parameters or a zero second matrix give equality. The final parameter may be one, making its complementary power the identity.",
+      "clause": "mixed_power_inequality",
+      "conclusion": "The norm at the earlier parameter is at most the norm at the later parameter, with each factor kept in its source order.",
+      "definitions": "Each norm encloses the sum of the parameter power times the second matrix and the second matrix times the complementary power.",
+      "dependencies": "The conclusion uses matrix addition and multiplication, continuous functional calculus and the ordering of real norm values.",
+      "hypotheses": "Both sides use the same positive semidefinite first matrix, Hermitian second matrix and unitarily invariant norm.",
+      "nonvacuity": "The fixed size two example gives the strict reverse trace norm inequality, so the universal claim is substantive.",
+      "quantifiers": "The comparison is required for every admissible size, matrix pair, parameter pair and norm.",
+      "scope_and_credit": "The comparison is Conjecture One of the 2018 journal article. TrureTuring supplied the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1521564e0976a003ed4535f3129065d34c4ca7a226165e117ef52c405d63823",
+  "repository": "lean4human/L4H-20261211-230014-EAE3-HayajnehKittanehMixedPowerNormMonotonicity",
+  "reviewer_operation": "site-review-MfIHSzQCg2QiIVrluxfR8vgwpID6Vs0XErJ7a0DEHSQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal introduction fixes the complex square matrix convention, and Conjecture One on printed page 1177 supplies both matrix hypotheses, the ordered closed interval, the universal norm quantifier and the entire inequality. The frozen manuscript and Lean target preserve each condition and both mixed sums. The paper's Theorem One and its endpoint paragraph are special cases. Its logarithmic Conjecture Two and its question about the range of the trace inequality are separate assertions.",
+  "source_digest": "5d040bff7ec0cb1be025e6542f9e60f84d90a74ebe4d8f1412cff5835cde3a8b",
+  "target_id": "proposition"
+}

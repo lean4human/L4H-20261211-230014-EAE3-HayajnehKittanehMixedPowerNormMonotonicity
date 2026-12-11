@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite size $n$, let $A,B\\in M_n(\\mathbb C)$",
+      "id": "matrix_domain",
+      "lean_fragment": "∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjoint is denoted by $X^*$. The condition on $A$ means $A=A^*$ and $v^*Av\\ge0$ for every $v\\in\\mathbb C^n$. The condition on $B$ is $B=B^*$.",
+      "id": "matrix_hypotheses",
+      "lean_fragment": "A.PosSemidef → B.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of real numbers $\\tfrac12\\le s\\le t\\le 1$",
+      "id": "closed_parameter_interval",
+      "lean_fragment": "∀ s t : ℝ, 1 / 2 ≤ s → s ≤ t → t ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Real powers of $A$ are given by the spectral functional calculus, with $A^0=I_n$.",
+      "id": "real_matrix_powers",
+      "lean_fragment": "cfc (fun x : ℝ => x ^ s) A * B + B * cfc (fun x : ℝ => x ^ (1 - s)) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The norm $N$ satisfies the usual complex norm axioms and $N(UXV)=N(X)$ for every $X\\in M_n(\\mathbb C)$ and every pair of unitary matrices $U,V$.",
+      "id": "unitarily_invariant_norm",
+      "lean_fragment": "∀ (N : Matrix (Fin n) (Fin n) ℂ → ℝ),\n        (∀ X, 0 ≤ N X) →\n        (∀ X, N X = 0 ↔ X = 0) →\n        (∀ X Y, N (X + Y) ≤ N X + N Y) →\n        (∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X) →\n        (∀ (U V X : Matrix (Fin n) (Fin n) ℂ),\n          U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n          V ∈ Matrix.unitaryGroup (Fin n) ℂ → N (U * X * V) = N X) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does the inequality\n$$\nN\\bigl(A^sB+BA^{1-s}\\bigr)\\le N\\bigl(A^tB+BA^{1-t}\\bigr)\n$$\nhold?",
+      "id": "mixed_power_inequality",
+      "lean_fragment": "N (cfc (fun x : ℝ => x ^ s) A * B + B * cfc (fun x : ℝ => x ^ (1 - s)) A) ≤\n          N (cfc (fun x : ℝ => x ^ t) A * B + B * cfc (fun x : ℝ => x ^ (1 - t)) A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ba81f8985458421281630e0ae9d3c878ef3cb627",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes the whole comparison for every finite size, every positive semidefinite first matrix and Hermitian second matrix, every ordered parameter pair in the interval and every unitarily invariant norm. Real powers use spectral functional calculus.",
+      "credit": "Mostafa Hayajneh, Saja Hayajneh and Fuad Kittaneh posed Conjecture One and proved the Hilbert–Schmidt and extreme parameter cases in their 2018 paper. TrureTuring supplied a later refutation using the trace norm on two by two matrices.",
+      "motivation": "The paper proves that the Hilbert–Schmidt norm of the mixed power sum is nondecreasing between one half and one. It also proves the comparison between those endpoints for every unitarily invariant norm. The conjecture asks for both features together over the full interval.",
+      "statement": "For every finite size $n$, let $A,B\\in M_n(\\mathbb C)$ with $A$ positive semidefinite and $B$ Hermitian. For every pair of real numbers $\\tfrac12\\le s\\le t\\le 1$ and every unitarily invariant norm $N$ on $M_n(\\mathbb C)$, does the inequality\n$$\nN\\bigl(A^sB+BA^{1-s}\\bigr)\\le N\\bigl(A^tB+BA^{1-t}\\bigr)\n$$\nhold?",
+      "title": "Hayajneh–Hayajneh–Kittaneh Conjecture One on mixed-power norm monotonicity"
+    },
+    "zh": {
+      "contribution": "形式化保留任意有限阶数、半正定的第一矩阵、厄米的第二矩阵、闭区间内的任意有序实参数对和任意酉不变范数。矩阵的实数次幂按谱函数演算解释。",
+      "credit": "Mostafa Hayajneh、Saja Hayajneh 和 Fuad Kittaneh 在 2018 年论文中提出猜想一，并证明希尔伯特–施密特范数情形及两端点之间的比较。TrureTuring 后来用二阶矩阵的迹范数反例否证完整猜想。",
+      "motivation": "原论文证明混合幂矩阵和的希尔伯特–施密特范数在二分之一到一之间单调不减，并证明每个酉不变范数在这两个端点之间的比较。猜想询问这两项结果能否同时推广到整个参数区间和所有酉不变范数。",
+      "statement": "对任意有限阶数 $n$，设 $A,B\\in M_n(\\mathbb C)$，其中 $A$ 为半正定矩阵，$B$ 为厄米矩阵。对每一对满足 $\\tfrac12\\le s\\le t\\le 1$ 的实数及 $M_n(\\mathbb C)$ 上的每个酉不变范数 $N$，是否总有\n$$\nN\\bigl(A^sB+BA^{1-s}\\bigr)\\le N\\bigl(A^tB+BA^{1-t}\\bigr)\n$$\n？",
+      "title": "Hayajneh–Hayajneh–Kittaneh 关于混合幂矩阵和范数单调性的猜想一"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-230014-EAE3-HayajnehKittanehMixedPowerNormMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Equal parameters or a zero second matrix give equality. Singular positive semidefinite inputs and all parameter endpoints are included. Zero powers are identities, and the zero size reduces to equality.",
+    "correspondence": {
+      "conclusion": "At each parameter, the first matrix to that power acts on the second from the left and its complementary power acts from the right. The norm of the sum at the earlier parameter is bounded above by the norm of the sum at the later one.",
+      "correspondence": "The frozen English manuscript and both decoded site locales agree with the original conjecture. The Lean target preserves all matrix and parameter quantifiers, the matrix conditions and norm laws, and the direction and multiplication order of the conclusion.",
+      "definitions": "Positive semidefiniteness is the Hermitian quadratic form condition. The second matrix is Hermitian. Spectral functional calculus gives the matrix powers, and the norm obeys the complex norm axioms and two sided unitary invariance.",
+      "hypotheses": "Natural size, two complex matrices of that size, positive semidefiniteness of the first, Hermiticity of the second, and two increasing real parameters between one half and one exhaust the input conditions along with the norm axioms.",
+      "reviewer": "site-review-MfIHSzQCg2QiIVrluxfR8vgwpID6Vs0XErJ7a0DEHSQ",
+      "scope": "This is Conjecture One as proposed in the 2018 journal article. The later trace norm counterexample resolves the entire conjecture. Conjecture Two and the complete parameter range for the separate trace inequality are independent questions.",
+      "source_statement": "The journal introduction specifies complex square matrices. Conjecture One on printed page 1177 states the full mixed power comparison for every unitarily invariant norm."
+    },
+    "dependencies": "The target uses Mathlib finite complex matrices, positive semidefiniteness, Hermiticity, unitary groups and continuous functional calculus. The fixed TrureTuring declaration supplies the independent refutation.",
+    "domains": "Matrix entries and norm scalars are complex, norm values and exponents are real, and both matrix index sets have the same finite natural size.",
+    "nonvacuity": "Admissible matrices and unitarily invariant norms exist in positive sizes. The fixed counterexample at size two has a positive definite first matrix and uses the trace norm.",
+    "preparer": "site-publication-ba81f8985458421281630e0ae9d3c878ef3cb627",
+    "reviewer": "site-review-MfIHSzQCg2QiIVrluxfR8vgwpID6Vs0XErJ7a0DEHSQ",
+    "source_sha256": "5d040bff7ec0cb1be025e6542f9e60f84d90a74ebe4d8f1412cff5835cde3a8b",
+    "target_digest": "601f4d63bb2076753ce8b9b87b1829fc3d6801f960981e2449760fd4a2e41d6e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mostafa Hayajneh",
+      "Saja Hayajneh",
+      "Fuad Kittaneh"
+    ],
+    "locator": "Section One, Conjecture One, printed page 1177.",
+    "path": "README.md",
+    "prior_credit": "The three authors posed the conjecture and proved the Hilbert–Schmidt case and the comparison between the two extreme parameters for every unitarily invariant norm. The fixed TrureTuring proof refutes the universal claim using the trace norm on two by two matrices.",
+    "revision": "ba81f8985458421281630e0ae9d3c878ef3cb627",
+    "sha256": "5d040bff7ec0cb1be025e6542f9e60f84d90a74ebe4d8f1412cff5835cde3a8b"
+  },
+  "source_digest": "5d040bff7ec0cb1be025e6542f9e60f84d90a74ebe4d8f1412cff5835cde3a8b",
+  "sources": {
+    "README.md": {
+      "sha256": "5d040bff7ec0cb1be025e6542f9e60f84d90a74ebe4d8f1412cff5835cde3a8b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ), A.PosSemidef → B.IsHermitian →\n    ∀ s t : ℝ, 1 / 2 ≤ s → s ≤ t → t ≤ 1 →\n      ∀ (N : Matrix (Fin n) (Fin n) ℂ → ℝ),\n        (∀ X, 0 ≤ N X) →\n        (∀ X, N X = 0 ↔ X = 0) →\n        (∀ X Y, N (X + Y) ≤ N X + N Y) →\n        (∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X) →\n        (∀ (U V X : Matrix (Fin n) (Fin n) ℂ),\n          U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n          V ∈ Matrix.unitaryGroup (Fin n) ℂ → N (U * X * V) = N X) →\n        N (cfc (fun x : ℝ => x ^ s) A * B + B * cfc (fun x : ℝ => x ^ (1 - s)) A) ≤\n          N (cfc (fun x : ℝ => x ^ t) A * B + B * cfc (fun x : ℝ => x ^ (1 - t)) A)\n",
+    "state": "preparing",
+    "target_digest": "601f4d63bb2076753ce8b9b87b1829fc3d6801f960981e2449760fd4a2e41d6e"
+  },
+  "target_id": "proposition"
+}
