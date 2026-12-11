@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-230014-EAE3-HayajnehKittanehMixedPowerNormMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite size $n$, let $A,B\\in M_n(\\mathbb C)$ with $A$ positive semidefinite and $B$ Hermitian. For every pair of real numbers $\\tfrac12\\le s\\le t\\le 1$ and every unitarily invariant norm $N$ on $M_n(\\mathbb C)$, does the inequality\n$$\nN\\bigl(A^sB+BA^{1-s}\\bigr)\\le N\\bigl(A^tB+BA^{1-t}\\bigr)\n$$\nhold?",
+          "title": "Hayajneh–Hayajneh–Kittaneh Conjecture One on mixed-power norm monotonicity",
+          "value": "The conjecture asks whether changing the exponent in the mixed matrix sum gives monotonicity simultaneously for every unitarily invariant norm."
+        },
+        "zh": {
+          "statement": "对任意有限阶数 $n$，设 $A,B\\in M_n(\\mathbb C)$，其中 $A$ 为半正定矩阵，$B$ 为厄米矩阵。对每一对满足 $\\tfrac12\\le s\\le t\\le 1$ 的实数及 $M_n(\\mathbb C)$ 上的每个酉不变范数 $N$，是否总有\n$$\nN\\bigl(A^sB+BA^{1-s}\\bigr)\\le N\\bigl(A^tB+BA^{1-t}\\bigr)\n$$\n？",
+          "title": "Hayajneh–Hayajneh–Kittaneh 关于混合幂矩阵和范数单调性的猜想一",
+          "value": "该猜想询问，改变混合幂矩阵和中的指数时，所得范数是否对所有酉不变范数同时具有单调性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mostafa Hayajneh",
+          "Saja Hayajneh",
+          "Fuad Kittaneh"
+        ],
+        "locator": "Section One, Conjecture One, printed page 1177.",
+        "path": "README.md",
+        "prior_credit": "The three authors posed the conjecture and proved the Hilbert–Schmidt case and the comparison between the two extreme parameters for every unitarily invariant norm. The fixed TrureTuring proof refutes the universal claim using the trace norm on two by two matrices.",
+        "revision": "ba81f8985458421281630e0ae9d3c878ef3cb627",
+        "sha256": "5d040bff7ec0cb1be025e6542f9e60f84d90a74ebe4d8f1412cff5835cde3a8b"
+      },
+      "state": "preparing",
+      "target_digest": "601f4d63bb2076753ce8b9b87b1829fc3d6801f960981e2449760fd4a2e41d6e"
+    }
+  }
 }
