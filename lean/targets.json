@@ -24,6 +24,30 @@
           "value": "该猜想询问，改变混合幂矩阵和中的指数时，所得范数是否对所有酉不变范数同时具有单调性。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal parameters or a zero second matrix give equality. Singular positive semidefinite inputs and all parameter endpoints are included. Zero powers are identities, and the zero size reduces to equality.",
+        "correspondence": {
+          "conclusion": "At each parameter, the first matrix to that power acts on the second from the left and its complementary power acts from the right. The norm of the sum at the earlier parameter is bounded above by the norm of the sum at the later one.",
+          "correspondence": "The frozen English manuscript and both decoded site locales agree with the original conjecture. The Lean target preserves all matrix and parameter quantifiers, the matrix conditions and norm laws, and the direction and multiplication order of the conclusion.",
+          "definitions": "Positive semidefiniteness is the Hermitian quadratic form condition. The second matrix is Hermitian. Spectral functional calculus gives the matrix powers, and the norm obeys the complex norm axioms and two sided unitary invariance.",
+          "hypotheses": "Natural size, two complex matrices of that size, positive semidefiniteness of the first, Hermiticity of the second, and two increasing real parameters between one half and one exhaust the input conditions along with the norm axioms.",
+          "reviewer": "site-review-MfIHSzQCg2QiIVrluxfR8vgwpID6Vs0XErJ7a0DEHSQ",
+          "scope": "This is Conjecture One as proposed in the 2018 journal article. The later trace norm counterexample resolves the entire conjecture. Conjecture Two and the complete parameter range for the separate trace inequality are independent questions.",
+          "source_statement": "The journal introduction specifies complex square matrices. Conjecture One on printed page 1177 states the full mixed power comparison for every unitarily invariant norm."
+        },
+        "dependencies": "The target uses Mathlib finite complex matrices, positive semidefiniteness, Hermiticity, unitary groups and continuous functional calculus. The fixed TrureTuring declaration supplies the independent refutation.",
+        "domains": "Matrix entries and norm scalars are complex, norm values and exponents are real, and both matrix index sets have the same finite natural size.",
+        "evidence": {
+          "audit_sha256": "ff898ec0e25c468504a1bf91016aab10f3d66d597ffb2624c3e8f48b94d79d20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1521564e0976a003ed4535f3129065d34c4ca7a226165e117ef52c405d63823"
+        },
+        "nonvacuity": "Admissible matrices and unitarily invariant norms exist in positive sizes. The fixed counterexample at size two has a positive definite first matrix and uses the trace norm.",
+        "preparer": "site-publication-ba81f8985458421281630e0ae9d3c878ef3cb627",
+        "reviewer": "site-review-MfIHSzQCg2QiIVrluxfR8vgwpID6Vs0XErJ7a0DEHSQ",
+        "source_sha256": "5d040bff7ec0cb1be025e6542f9e60f84d90a74ebe4d8f1412cff5835cde3a8b",
+        "target_digest": "601f4d63bb2076753ce8b9b87b1829fc3d6801f960981e2449760fd4a2e41d6e"
+      },
       "source": {
         "authors": [
           "Mostafa Hayajneh",
@@ -36,7 +60,7 @@
         "revision": "ba81f8985458421281630e0ae9d3c878ef3cb627",
         "sha256": "5d040bff7ec0cb1be025e6542f9e60f84d90a74ebe4d8f1412cff5835cde3a8b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "601f4d63bb2076753ce8b9b87b1829fc3d6801f960981e2449760fd4a2e41d6e"
     }
   }
